@@ -1,0 +1,389 @@
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Base ── */
+body {
+    font-family: 'Inter', sans-serif;
+    background: #e8f7f9;
+    color: #0d2b3e;
+    min-height: 100vh;
+    padding: 0;
+}
+
+/* ── Layout ── */
+.page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px 20px 80px;
+}
+
+/* ── Header ── */
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+    padding-bottom: 18px;
+    border-bottom: 2px solid #a5d8e0;
+    background: linear-gradient(135deg, #cef4fb 0%, #d4eef5 100%);
+    border-radius: 16px;
+    padding: 18px 24px;
+}
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.logo-icon {
+    width: 48px; height: 48px;
+    background: #0e7490;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    box-shadow: 0 2px 8px rgba(14,116,144,0.3);
+}
+.logo h1 { font-size: 20px; font-weight: 700; color: #083344; }
+.logo p  { font-size: 12px; color: #0e7490; margin-top: 2px; font-weight: 500; }
+
+/* Connection pill */
+.conn-pill {
+    display: flex; align-items: center; gap: 7px;
+    padding: 7px 16px;
+    border-radius: 20px;
+    font-size: 13px; font-weight: 500;
+    border: 1.5px solid #6ee7b7;
+    background: #ecfdf5;
+    color: #047857;
+}
+.conn-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #10b981;
+    flex-shrink: 0;
+}
+.conn-pill.error { border-color: #fca5a5; background: #fef2f2; color: #b91c1c; }
+.conn-pill.error .conn-dot { background: #ef4444; }
+.conn-pill.connecting { border-color: #94a3b8; background: #f8fafc; color: #475569; }
+.conn-pill.connecting .conn-dot { background: #94a3b8; }
+
+/* ── Sticky nav ── */
+.sticky-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #ffffff;
+    padding: 10px 0 12px;
+    margin-bottom: 36px;
+    border-bottom: 2px solid #a5d8e0;
+    box-shadow: 0 3px 12px rgba(14,116,144,0.1);
+}
+.nav-inner { display: flex; gap: 8px; flex-wrap: wrap; }
+.nav-btn {
+    display: flex; align-items: center; gap: 7px;
+    padding: 8px 18px;
+    border-radius: 20px;
+    border: 1.5px solid #a5d8e0;
+    background: #f0fbff;
+    color: #0e7490;
+    font-size: 13px; font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all .15s;
+}
+.nav-btn:hover {
+    background: #0e7490;
+    border-color: #0e7490;
+    color: #ffffff;
+}
+
+/* ── Section divider ── */
+.section-anchor { scroll-margin-top: 72px; }
+.section-header {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 18px;
+}
+.section-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+}
+
+/* 🌡️ TEMPERATURE — warm coral/orange theme */
+.section-icon.temp { background: #dee1ff; border: 2px solid #7062dc; }
+
+/* 🧪 pH — vivid lime/green theme */
+.section-icon.ph   { background: #f0fdf0; border: 2px solid #22c55e; }
+
+/* 🌊 TURBIDITY — deep ocean blue theme */
+.section-icon.tur  { background: #eff6ff; border: 2px solid #3b82f6; }
+
+/* 💨 AERATOR/FEEDER — teal aqua theme */
+.section-icon.aer  { background: #ecfeff; border: 2px solid #06b6d4; }
+
+.section-title { font-size: 17px; font-weight: 700; color: #0d2b3e; }
+.section-sub   { font-size: 12px; color: #64748b; margin-top: 2px; }
+
+.section-divider {
+    border: none;
+    border-top: 2px solid #a5d8e0;
+    margin: 44px 0 36px;
+}
+
+/* ── Stat cards — color per section ── */
+.stat-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+/* base stat card */
+.stat-card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 16px;
+    border-left: 5px solid #a5d8e0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+}
+
+/* temperature section cards → orange left border */
+#temperature .stat-card { border-left-color: #7062dc; }
+#temperature .stat-card label { color: #5448af; }
+
+/* pH section cards → green left border */
+#ph .stat-card { border-left-color: #22c55e; }
+#ph .stat-card label { color: #15803d; }
+
+/* turbidity section cards → blue left border */
+#turbidity .stat-card { border-left-color: #3b82f6; }
+#turbidity .stat-card label { color: #1d4ed8; }
+
+.stat-card label {
+    display: block;
+    font-size: 11px; text-transform: uppercase; letter-spacing: .07em;
+    margin-bottom: 6px; font-weight: 600;
+}
+.stat-val { font-size: 30px; font-weight: 700; line-height: 1; }
+.stat-unit { font-size: 13px; font-weight: 400; }
+.stat-note { font-size: 12px; color: #94a3b8; margin-top: 5px; }
+
+/* status badges */
+.badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; margin-top: 8px;
+}
+.badge-ok   { background: #dcfce7; color: #166534; border: 1.5px solid #86efac; }
+.badge-warn { background: #fef9c3; color: #854d0e; border: 1.5px solid #fde047; }
+.badge-bad  { background: #fee2e2; color: #991b1b; border: 1.5px solid #fca5a5; }
+
+/* color accents — each sensor distinct */
+.c-temp { color: #7062dc; }   /* orange */
+.c-ph   { color: #16a34a; }   /* green */
+.c-tur  { color: #2563eb; }   /* blue */
+
+/* ── Chart cards — tinted per section ── */
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 16px;
+}
+.chart-card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    border-top: 4px solid #a5d8e0;
+}
+
+/* temperature chart cards — orange top border */
+#temperature .chart-card { border-top-color: #7062dc; }
+#temperature .chart-card h3 { color: #5045a3; }
+
+/* pH chart cards — green top border */
+#ph .chart-card { border-top-color: #22c55e; }
+#ph .chart-card h3 { color: #15803d; }
+
+/* turbidity chart cards — blue top border */
+#turbidity .chart-card { border-top-color: #3b82f6; }
+#turbidity .chart-card h3 { color: #1d4ed8; }
+
+.chart-card h3 { font-size: 13px; font-weight: 700; margin-bottom: 3px; }
+.chart-card p  { font-size: 12px; color: #64748b; margin-bottom: 14px; }
+.chart-wrap { position: relative; height: 220px; }
+
+/* ── pH spectrum ── */
+.spectrum-bar {
+    height: 16px; border-radius: 8px; overflow: hidden;
+    background: linear-gradient(90deg,
+        #ef4444 0%, #f97316 14%, #eab308 28%, #22c55e 42%,
+        #3b82f6 57%, #a855f7 71%, #7c3aed 85%, #4c1d95 100%);
+    position: relative; margin: 8px 0;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+}
+.spectrum-ptr {
+    position: absolute; top: -4px;
+    width: 5px; height: 24px; background: #1e293b; border-radius: 3px;
+    transform: translateX(-50%); transition: left .5s;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+}
+.spectrum-labels { display: flex; justify-content: space-between; font-size: 11px; color: #64748b; }
+
+/* ── Turbidity gauge — blue tones ── */
+.tur-gauge-bar {
+    height: 12px; border-radius: 6px;
+    background: #dbeafe;
+    position: relative; margin: 8px 0;
+}
+.tur-gauge-fill {
+    height: 100%; border-radius: 6px;
+    background: linear-gradient(90deg, #60a5fa, #f59e0b, #ef4444);
+    transition: width .5s;
+}
+.tur-gauge-ptr {
+    position: absolute; top: -5px;
+    width: 4px; height: 22px; background: #1e3a8a; border-radius: 2px;
+    transform: translateX(-50%); transition: left .5s;
+}
+
+/* ── Temperature gauge — orange tones ── */
+.temp-gauge-bar {
+    height: 12px; border-radius: 6px;
+    background: #ffedd5;
+    position: relative; margin: 8px 0;
+}
+.temp-gauge-fill {
+    height: 100%; border-radius: 6px;
+    background: linear-gradient(90deg, #38bdf8, #10b981 40%, #fb923c 70%, #ef4444);
+    width: 100%;
+}
+.temp-gauge-ptr {
+    position: absolute; top: -5px;
+    width: 4px; height: 22px; background: #7c2d12; border-radius: 2px;
+    transform: translateX(-50%); transition: left .5s;
+}
+
+/* ── History list ── */
+.history-list { max-height: 150px; overflow-y: auto; margin-top: 12px; }
+.history-item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 12px;
+    color: #334155;
+}
+.history-item:last-child { border: none; }
+.history-val { font-weight: 600; }
+
+/* ── Aerator & Feeder — teal aqua ── */
+.aerator-wrap {
+    display: flex; align-items: center; gap: 20px;
+}
+.aerator-ring {
+    width: 78px; height: 78px; border-radius: 50%;
+    border: 3px solid #a5d8e0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    font-size: 26px; flex-shrink: 0;
+    transition: border-color .4s, background .4s;
+    background: #f0fbff;
+}
+.aerator-ring.on  { border-color: #06b6d4; background: #cffafe; box-shadow: 0 0 16px rgba(6,182,212,0.25); }
+.aerator-ring.off { border-color: #cbd5e1; background: #f8fafc; }
+
+.aerator-status { font-size: 22px; font-weight: 700; }
+.aerator-status.on  { color: #0e7490; }
+.aerator-status.off { color: #94a3b8; }
+.aerator-meta { font-size: 13px; color: #64748b; margin-top: 4px; }
+
+.fuzzy-track {
+    height: 8px; border-radius: 4px;
+    background: #cffafe;
+    overflow: hidden; margin-top: 10px;
+}
+.fuzzy-fill { height: 100%; border-radius: 4px; background: #06b6d4; transition: width .6s; }
+
+/* ── Feeder ── */
+.feed-btn {
+    width: 100%; padding: 14px;
+    border-radius: 12px;
+    border: 2px solid #06b6d4;
+    background: #ecfeff;
+    color: #0e7490; font-size: 15px; font-weight: 700;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+    transition: all .15s;
+}
+.feed-btn:hover { background: #06b6d4; color: #ffffff; }
+.feed-btn:active { transform: scale(.98); }
+.feed-btn.feeding { background: #dcfce7; border-color: #22c55e; color: #166534; }
+
+.last-fed-box {
+    margin-top: 12px;
+    background: #f0fbff;
+    border: 1.5px solid #a5d8e0;
+    border-radius: 10px; padding: 10px 14px;
+    font-size: 13px; color: #0e7490; font-weight: 500;
+}
+.last-fed-box strong {
+    display: block; font-size: 10px; text-transform: uppercase;
+    letter-spacing: .07em; color: #94a3b8; margin-bottom: 3px; font-weight: 600;
+}
+
+/* ── Two-col lower grid ── */
+.lower-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+@media(max-width: 640px) {
+    .lower-grid { grid-template-columns: 1fr; }
+    .stat-val { font-size: 26px; }
+}
+
+.panel {
+    background: #ffffff;
+    border: 1.5px solid #a5d8e0;
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: 0 2px 8px rgba(14,116,144,0.08);
+    border-top: 4px solid #06b6d4;
+}
+.panel h3 {
+    font-size: 14px; font-weight: 700; color: #0e7490;
+    margin-bottom: 14px; display: flex; align-items: center; gap: 7px;
+}
+
+/* ph class boxes */
+.ph-classes {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 14px;
+}
+.ph-box {
+    border-radius: 10px; padding: 10px 6px; text-align: center; font-size: 12px; font-weight: 600;
+}
+.ph-box-acid { background: #fee2e2; border: 1.5px solid #fca5a5; color: #991b1b; }
+.ph-box-safe { background: #dcfce7; border: 1.5px solid #86efac; color: #166534; }
+.ph-box-alk  { background: #ede9fe; border: 1.5px solid #c4b5fd; color: #5b21b6; }
+.ph-box-lbl  { font-size: 10px; opacity: .7; margin-top: 3px; font-weight: 400; }
+
+#alertBox {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 9999;
+}
+
+.alert-item {
+    background: #ff4d4f;
+    color: white;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
